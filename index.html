@@ -1,96 +1,293 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration Portal</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentHub | Student Management</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="navbar">
-        <h2>StudentPortal</h2>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#register">Register</a>
-            <a href="#about">About</a>
-        </nav>
-    </header>
+  <div class="app">
 
-    <main>
-        <section class="hero" id="home">
-            <div class="hero-content">
-                <p class="tagline">WELCOME TO STUDENTPORTAL</p>
-                <h1>Your Future<br>Starts Here.</h1>
-                <p>
-                    Register today and take the first step
-                    towards your academic journey.
-                </p>
-                <a href="#register" class="primary-btn">
-                    Register Now
-                </a>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">S</div>
+        <div>
+          <h2>StudentHub</h2>
+          <small>Management Portal</small>
+        </div>
+      </div>
+
+      <p class="menu-heading">MAIN MENU</p>
+
+      <nav>
+        <button class="nav-link active" data-page="dashboard">
+          <span>▦</span> Dashboard
+        </button>
+
+        <button class="nav-link" data-page="students">
+          <span>♙</span> Students
+        </button>
+
+        <button class="nav-link" data-page="registration">
+          <span>＋</span> Register Student
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="admin-profile">
+          <div class="avatar">A</div>
+          <div>
+            <strong>Administrator</strong>
+            <small>Admin account</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="breadcrumb">StudentHub / <span id="breadcrumbPage">Dashboard</span></p>
+          <h1 id="pageHeading">Dashboard</h1>
+        </div>
+
+        <button class="primary-btn" id="topRegisterBtn">
+          + Register Student
+        </button>
+      </header>
+
+      <!-- DASHBOARD PAGE -->
+      <section class="page active" id="dashboardPage">
+
+        <div class="welcome">
+          <div>
+            <h2>Welcome back, Administrator!</h2>
+            <p>Here's what's happening with your students today.</p>
+          </div>
+          <span class="welcome-icon">🎓</span>
+        </div>
+
+        <!-- ORIGINAL THREE STATISTICS CARDS -->
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Total Students</span>
+              <span class="stat-icon blue">♙</span>
             </div>
-        </section>
+            <h2 id="totalStudents">0</h2>
+            <p>Registered students</p>
+          </div>
 
-        <section class="registration" id="register">
-            <div class="form-container">
-                <h2>Student Registration</h2>
-                <p>Enter your details to register.</p>
-
-                <form id="studentForm">
-
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name"
-                        placeholder="Enter your full name" required>
-
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email"
-                        placeholder="Enter your email" required>
-
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone"
-                        placeholder="Enter your phone number"
-                        pattern="[0-9]{10}" required>
-
-                    <label for="department">Department</label>
-                    <select id="department" required>
-                        <option value="">Select Department</option>
-                        <option value="Computer Science">Computer Science</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="Mechanical">Mechanical</option>
-                        <option value="Civil">Civil</option>
-                        <option value="Business">Business</option>
-                    </select>
-
-                    <label for="year">Year of Study</label>
-                    <select id="year" required>
-                        <option value="">Select Year</option>
-                        <option value="1st Year">1st Year</option>
-                        <option value="2nd Year">2nd Year</option>
-                        <option value="3rd Year">3rd Year</option>
-                        <option value="4th Year">4th Year</option>
-                    </select>
-
-                    <button type="submit">Submit Registration</button>
-
-                    <p id="message" aria-live="polite"></p>
-                </form>
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Departments</span>
+              <span class="stat-icon purple">▤</span>
             </div>
-        </section>
+            <h2 id="totalDepartments">0</h2>
+            <p>Departments represented</p>
+          </div>
 
-        <section class="about" id="about">
-            <h2>About StudentPortal</h2>
-            <p>
-                A simple platform designed to make student
-                registration easy and accessible.
-            </p>
-        </section>
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>First Year</span>
+              <span class="stat-icon orange">◷</span>
+            </div>
+            <h2 id="firstYearStudents">0</h2>
+            <p>First-year students</p>
+          </div>
+
+        </div>
+
+        <div class="content-card">
+          <div class="section-heading">
+            <div>
+              <h2>Recent Registrations</h2>
+              <p>Latest students registered in the system.</p>
+            </div>
+            <button class="secondary-btn" id="viewAllBtn">View All</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Email</th>
+                  <th>Department</th>
+                  <th>Year</th>
+                </tr>
+              </thead>
+              <tbody id="recentStudents"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- STUDENT MANAGEMENT PAGE -->
+      <section class="page" id="studentsPage">
+
+        <div class="content-card">
+
+          <div class="section-heading">
+            <div>
+              <h2>All Students</h2>
+              <p>Manage student registration records.</p>
+            </div>
+
+            <button class="secondary-btn" id="exportBtn">
+              ↓ Export CSV
+            </button>
+          </div>
+
+          <div class="filters">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search by name, email or phone..."
+            >
+
+            <select id="departmentFilter">
+              <option value="">All Departments</option>
+              <option value="CSE">CSE</option>
+              <option value="ECE">ECE</option>
+              <option value="EEE">EEE</option>
+              <option value="Mechanical">Mechanical</option>
+              <option value="Civil">Civil</option>
+            </select>
+
+            <select id="yearFilter">
+              <option value="">All Years</option>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+            </select>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Phone</th>
+                  <th>Department</th>
+                  <th>Year</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTable"></tbody>
+            </table>
+          </div>
+
+          <p class="table-count" id="tableCount"></p>
+        </div>
+
+      </section>
+
+      <!-- REGISTRATION PAGE -->
+      <section class="page" id="registrationPage">
+
+        <div class="content-card form-card">
+
+          <div class="section-heading">
+            <div>
+              <h2 id="formHeading">Student Registration</h2>
+              <p>Enter the student's details below.</p>
+            </div>
+          </div>
+
+          <form id="studentForm">
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Enter full name"
+                  required
+                  minlength="2"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="student@example.com"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  placeholder="10-digit phone number"
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="department">Department *</label>
+                <select id="department" required>
+                  <option value="">Select Department</option>
+                  <option value="CSE">Computer Science (CSE)</option>
+                  <option value="ECE">Electronics (ECE)</option>
+                  <option value="EEE">Electrical (EEE)</option>
+                  <option value="Mechanical">Mechanical</option>
+                  <option value="Civil">Civil</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="year">Academic Year *</label>
+                <select id="year" required>
+                  <option value="">Select Year</option>
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                  <option value="4th Year">4th Year</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div id="message" class="message" role="status"></div>
+
+            <div class="form-actions">
+              <button type="button" class="secondary-btn" id="cancelBtn">
+                Cancel
+              </button>
+              <button type="submit" class="primary-btn" id="submitBtn">
+                Register Student
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+
+      </section>
+
+      <footer>
+        StudentHub Student Management System · Frontend Demonstration
+      </footer>
+
     </main>
+  </div>
 
-    <footer>
-        <p>© 2026 StudentPortal. All rights reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
